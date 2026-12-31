@@ -6,20 +6,12 @@ A single-file expression calculator that compiles an arithmetic expression into 
 
 Written as a first step toward writing my own AArch64 toolchain from scratch. The goal for this project is to understand lexers and bytecode VMs before continuing to the next project: [CPU Simulator](https://github.com/BJL156/CPU-Simulator) which targets a custom made ISA.
 
-## Build
-> [!NOTE]
-> **Requires CMake and a C compiler.**
+## Supported EFeatures
+- [x] Operator precedence via RPN conversion.
+- [x] Floating point support.
+- [x] Whitespace handling.
+- [x] Error handling for unknown tokens.
 
-Clone the repository and change into its directory:
-```bash
-git clone https://github.com/BJL156/ARM-C-Compiler
-cd ./ARM-C-Compiler
-```
-Then use any compiler such as GCC:
-```bash
-gcc main.c -o calculator.out
-./calculator.out
-```
 
 ## How It Works
 Using this expression as input `2 + 2 * 3`:
@@ -38,8 +30,17 @@ Using this expression as input `2 + 2 * 3`:
 ```
 4. VM - executes the bytecode which includes a print instruction to write out the result to standard output.
 
-## Features
-- [x] Operator precedence via RPN conversion.
-- [x] Floating point support.
-- [x] Whitespace handling.
-- [x] Error handling for unknown tokens.
+## Build
+> [!NOTE]
+> **Requires CMake and a C compiler.**
+
+Clone the repository and change into its directory:
+```bash
+git clone https://github.com/BJL156/ARM-C-Compiler
+cd ./ARM-C-Compiler
+```
+Then use any compiler such as GCC:
+```bash
+gcc main.c -o calculator.out
+./calculator.out
+```
